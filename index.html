@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>洇 YIN — 一滴墨，落入水中</title>
+  <meta name="description" content="洇 YIN：一场关于墨与水的交互实验。移动指针，墨会随你流动；按住，滴一滴墨；向下滚动，看它成山、留白。">
+  <meta name="theme-color" content="#EAE3D3">
+  <meta property="og:title" content="洇 YIN — 一滴墨，落入水中">
+  <meta property="og:description" content="一场关于墨与水的交互实验。墨没有形状，直到你伸手。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C63A2B'/%3E%3Ctext x='32' y='46' font-family='Songti SC,STSong,serif' font-size='40' font-weight='900' text-anchor='middle' fill='%23F1EBDE'%3E%E6%B4%87%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-loading">
+
+  <a class="skip" href="#chapter-follow">跳到交互墨池</a>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor__ring"></i><i class="cursor__dot"></i></div>
+
+  <!-- 研墨 · 载入 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__center">
+      <span class="loader__drop"></span>
+      <span class="loader__word">研墨</span>
+    </div>
+    <div class="loader__foot">
+      <span class="loader__label">YIN · AN INTERACTIVE INK STUDY</span>
+      <span class="loader__num" id="loader-num">000</span>
+    </div>
+    <div class="loader__bar"><i id="loader-bar"></i></div>
+  </div>
+
+  <!-- HUD -->
+  <header class="hud" id="hud">
+    <a class="seal" href="#top" aria-label="洇 · 回到开头"><span aria-hidden="true">洇</span></a>
+    <p class="hud__tag">交互实验 · 第壹号</p>
+    <nav class="hud__nav" aria-label="章节">
+      <a href="#chapter-fall" data-nav="fall">落墨</a>
+      <a href="#chapter-follow" data-nav="follow">随形</a>
+      <a href="#chapter-mount" data-nav="mount">成山</a>
+      <a href="#chapter-blank" data-nav="blank">留白</a>
+    </nav>
+    <button class="hud__sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="开关环境声">
+      <span class="sound-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-text">声</span>
+      <em id="sound-state">关</em>
+    </button>
+  </header>
+  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <main id="main">
+
+    <!-- 序 · 洇 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__pin">
+        <div class="hero__type">
+          <h1 class="hero__title" id="hero-title" aria-label="洇"><span aria-hidden="true">洇</span></h1>
+        </div>
+        <canvas class="hero__ink" id="ink" aria-hidden="true"></canvas>
+        <p class="eyebrow">
+          <span>交互实验 · 第壹号</span>
+          <span class="eyebrow__en">INK &nbsp;/&nbsp; WATER &nbsp;/&nbsp; YOU</span>
+        </p>
+        <p class="hero__sub">一滴墨落入水中——<br>此后的一切，由你亲手搅动。</p>
+        <p class="hero__aside" aria-hidden="true">墨落于水 · 随波成山</p>
+        <p class="hero__hint" id="hero-hint"><i aria-hidden="true"></i>移动指针，或伸手触碰 —— 墨会记得你</p>
+        <div class="hero__cue" aria-hidden="true"><span>向下</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- 壹 · 落墨 -->
+    <section class="chapter chapter--fall" id="chapter-fall" aria-labelledby="fall-title">
+      <div class="chapter__pin">
+        <canvas class="ripple" id="ripple" aria-hidden="true"></canvas>
+        <div class="ch-meta ch-meta--night">
+          <span class="ch-meta__idx">壹</span><i class="ch-meta__rule" aria-hidden="true"></i>
+          <span class="ch-meta__name">落墨</span><span class="ch-meta__en">DESCENT</span>
+        </div>
+        <div class="fall__copy">
+          <h2 class="sr-only" id="fall-title">壹 · 落墨</h2>
+          <p class="fall__line" data-line="0">一滴墨，</p>
+          <p class="fall__line" data-line="1">落入夜里。</p>
+          <p class="fall__line fall__line--dim" data-line="2">它不再属于你。</p>
+        </div>
+        <p class="ch-count ch-count--night" aria-hidden="true">01 <i>/</i> 04</p>
+      </div>
+    </section>
+
+    <!-- 贰 · 随形 -->
+    <section class="chapter chapter--follow" id="chapter-follow" aria-labelledby="follow-title">
+      <div class="pool__pin">
+        <canvas class="pool__canvas" id="pool" aria-label="交互墨池：移动指针，墨会跟随你的轨迹；按住可滴墨；点「洗纸」可清空。"></canvas>
+        <div class="ch-meta ch-meta--ink">
+          <span class="ch-meta__idx">贰</span><i class="ch-meta__rule" aria-hidden="true"></i>
+          <span class="ch-meta__name">随形</span><span class="ch-meta__en">FOLLOW</span>
+        </div>
+        <div class="pool__head">
+          <h2 class="pool__title" id="follow-title">随形</h2>
+          <p class="pool__sub">墨没有形状，直到你伸手。</p>
+        </div>
+        <ol class="pool__howto" aria-label="玩法">
+          <li><b>01</b><span><em>移动</em>墨随你走</span></li>
+          <li><b>02</b><span><em>按住</em>滴一滴墨</span></li>
+          <li><b>03</b><span><em>双击</em>洗纸重来</span></li>
+        </ol>
+        <p class="pool__count" aria-hidden="true"><span id="drop-count">000</span><em>滴</em></p>
+        <div class="pool__controls">
+          <div class="swatches" role="radiogroup" aria-label="选择墨色">
+            <button class="swatch swatch--black is-on" type="button" role="radio" aria-checked="true" data-ink="black"><i aria-hidden="true"></i>墨</button>
+            <button class="swatch swatch--red" type="button" role="radio" aria-checked="false" data-ink="red" tabindex="-1"><i aria-hidden="true"></i>朱</button>
+          </div>
+          <button class="btn-ghost" id="clear-pool" type="button">洗纸</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 叁 · 成山 -->
+    <section class="chapter chapter--mount" id="chapter-mount" aria-labelledby="mount-title">
+      <div class="chapter__pin">
+        <canvas class="mount__canvas" id="mountains" aria-hidden="true"></canvas>
+        <div class="ch-meta ch-meta--ink">
+          <span class="ch-meta__idx">叁</span><i class="ch-meta__rule" aria-hidden="true"></i>
+          <span class="ch-meta__name">成山</span><span class="ch-meta__en">SETTLE</span>
+        </div>
+        <div class="mount__copy">
+          <h2 class="sr-only" id="mount-title">叁 · 成山</h2>
+          <p class="mount__line" data-mline="0">墨走累了，就停下来。</p>
+          <p class="mount__line" data-mline="1">停下的地方，叫山。</p>
+        </div>
+        <p class="ch-count ch-count--ink" aria-hidden="true">03 <i>/</i> 04</p>
+      </div>
+    </section>
+
+    <!-- 肆 · 留白 -->
+    <section class="chapter chapter--blank" id="chapter-blank" aria-labelledby="blank-title">
+      <div class="blank__marquee" aria-hidden="true"><div class="blank__track" id="blank-track"><span>留白</span><span>留白</span><span>留白</span></div></div>
+      <div class="blank__body">
+        <div class="ch-meta ch-meta--ink">
+          <span class="ch-meta__idx">肆</span><i class="ch-meta__rule" aria-hidden="true"></i>
+          <span class="ch-meta__name">留白</span><span class="ch-meta__en">BLANK</span>
+        </div>
+        <h2 class="sr-only" id="blank-title">肆 · 留白</h2>
+        <div class="blank__copy">
+          <p class="blank__lead">不画水，水自流。</p>
+          <p class="blank__lead">不画风，风自有。</p>
+          <p class="blank__small"><i aria-hidden="true"></i>剩下的，交给看的人。</p>
+        </div>
+        <p class="ch-count ch-count--ink" aria-hidden="true">04 <i>/</i> 04</p>
+      </div>
+
+      <div class="finale">
+        <p class="finale__kicker" aria-hidden="true">FIN · 再来一次</p>
+        <button class="seal-btn" id="again" type="button" aria-label="再落一滴：回到开头，重新搅动这池墨">
+          <span aria-hidden="true">一</span><span aria-hidden="true">再</span><span aria-hidden="true">滴</span><span aria-hidden="true">落</span>
+        </button>
+        <p class="finale__note">回到开头，重新搅动这池墨。</p>
+      </div>
+
+      <footer class="foot">
+        <span>洇 YIN — 一场关于墨与水的交互实验</span>
+        <span>全站由代码实时绘制 · 没有一张图片</span>
+        <span>二〇二六 · 冬</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <noscript>
+    <div class="noscript">这场墨的实验需要 JavaScript。请开启后刷新，或直接读这句话：不画水，水自流。</div>
+  </noscript>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
