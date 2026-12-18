@@ -1,3 +1,4 @@
 .DS_Store
 qa/out/
+qa/live/
 node_modules/
